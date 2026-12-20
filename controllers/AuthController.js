@@ -151,6 +151,8 @@ exports.login = [
 					}else{
 						return apiResponse.unauthorizedResponse(res, "Email or Password wrong.");
 					}
+				}).catch(err => {
+					return apiResponse.ErrorResponse(res, err);
 				});
 			}
 		} catch (err) {
@@ -189,10 +191,11 @@ exports.verifyConfirm = [
 								UserModel.findOneAndUpdate(query, {
 									isConfirmed: 1,
 									confirmOTP: null 
+								}).then(() => {
+									return apiResponse.successResponse(res,"Account confirmed success.");
 								}).catch(err => {
 									return apiResponse.ErrorResponse(res, err);
 								});
-								return apiResponse.successResponse(res,"Account confirmed success.");
 							}else{
 								return apiResponse.unauthorizedResponse(res, "Otp does not match");
 							}
@@ -202,6 +205,8 @@ exports.verifyConfirm = [
 					}else{
 						return apiResponse.unauthorizedResponse(res, "Specified email not found.");
 					}
+				}).catch(err => {
+					return apiResponse.ErrorResponse(res, err);
 				});
 			}
 		} catch (err) {
@@ -249,6 +254,8 @@ exports.resendConfirmOtp = [
 									if (err) { return apiResponse.ErrorResponse(res, err); }
 									return apiResponse.successResponse(res,"Confirm otp sent.");
 								});
+							}).catch(err => {
+								return apiResponse.ErrorResponse(res, err);
 							});
 						}else{
 							return apiResponse.unauthorizedResponse(res, "Account already confirmed.");
@@ -256,6 +263,8 @@ exports.resendConfirmOtp = [
 					}else{
 						return apiResponse.unauthorizedResponse(res, "Specified email not found.");
 					}
+				}).catch(err => {
+					return apiResponse.ErrorResponse(res, err);
 				});
 			}
 		} catch (err) {

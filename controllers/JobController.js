@@ -4,7 +4,6 @@ const { sanitizeBody } = require("express-validator");
 const apiResponse = require("../helpers/apiResponse");
 const auth = require("../middlewares/jwt");
 var mongoose = require("mongoose");
-mongoose.set("useFindAndModify", false);
 
 const request = require('request');
 
@@ -45,6 +44,8 @@ exports.jobList = [
 				}else{
 					return apiResponse.successResponseWithData(res, "Operation success", []);
 				}
+			}).catch(err => {
+				return apiResponse.ErrorResponse(res, err);
 			});
 		} catch (err) {
 			//throw error in json response with status 500. 
@@ -74,6 +75,8 @@ exports.jobDetail = [
 				}else{
 					return apiResponse.successResponseWithData(res, "Operation success", {});
 				}
+			}).catch(err => {
+				return apiResponse.ErrorResponse(res, err);
 			});
 		} catch (err) {
 			//throw error in json response with status 500. 
@@ -153,6 +156,7 @@ exports.jobUpdate = [
 					return apiResponse.validationErrorWithData(res, "Invalid Error.", "Invalid ID");
 				}else{
 					Job.findById(req.params.id, function (err, foundJob) {
+						if (err) { return apiResponse.ErrorResponse(res, err); }
 						if(foundJob === null){
 							return apiResponse.notFoundResponse(res,"Job not exists with this id");
 						}else{
@@ -196,6 +200,7 @@ exports.jobDelete = [
 		}
 		try {
 			Job.findById(req.params.id, function (err, foundJob) {
+				if (err) { return apiResponse.ErrorResponse(res, err); }
 				if(foundJob === null){
 					return apiResponse.notFoundResponse(res,"Job not exists with this id");
 				}else{
